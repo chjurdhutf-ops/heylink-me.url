@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burak Göksu - Portfolyo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0d0f1a;overflow-x:hidden;color:white;}
+.bg-animation{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-10;}
+.circle{position:absolute;border-radius:50%;background:radial-gradient(circle, rgba(0,212,255,0.8), rgba(0,0,0,0));animation:float 10s infinite ease-in-out;}
+@keyframes float{0%{transform:translateY(0);}50%{transform:translateY(-60px);}100%{transform:translateY(0);}}
+
+nav{width:100%;padding:20px 50px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);position:fixed;top:0;left:0;z-index:1000;}
+nav h1{font-size:1.7rem;font-weight:700;}
+nav ul{list-style:none;display:flex;gap:30px;}
+nav a{text-decoration:none;color:white;font-weight:500;transition:0.3s;}
+nav a:hover{color:#00eaff;}
+
+.hero{padding-top:150px;text-align:center;padding-bottom:120px;}
+.hero h2{font-size:3rem;font-weight:700;}
+.hero p{margin-top:15px;font-size:1.2rem;opacity:0.8;}
+
+section h2{text-align:center;font-size:2.5rem;margin-bottom:40px;}
+
+.cards{display:flex;justify-content:center;flex-wrap:wrap;gap:30px;padding:20px;}
+.card{width:270px;background:rgba(255,255,255,0.1);padding:25px;border-radius:20px;text-align:center;backdrop-filter:blur(10px);transition:0.3s;}
+.card:hover{transform:scale(1.05);}
+.card i{font-size:2.4rem;margin-bottom:10px;color:#00eaff;}
+.card button{margin-top:15px;padding:10px 20px;border:none;border-radius:20px;background:#00eaff;font-weight:600;cursor:pointer;}
+
+#pythonNotes{background:rgba(255,255,255,0.1);padding:30px;border-radius:20px;width:80%;margin:40px auto;}
+
+footer{text-align:center;padding:20px;margin-top:50px;opacity:0.6;}
+
+/* FULLSCREEN CYBERPUNK GAME */
+#gameFullscreen{
+  position:fixed;top:0;left:0;width:100vw;height:100vh;background:black;z-index:999999;display:none;
+}
+#gameCanvas{width:100%;height:100%;background:linear-gradient(#020202,#000010);}
+#backBtn{
+  position:absolute;top:20px;left:20px;z-index:1000000;
+  padding:10px 20px;background:#0ff;color:black;border:none;font-size:20px;border-radius:8px;
+}
+#hearts{
+  position:absolute;top:20px;left:50%;transform:translateX(-50%);font-size:30px;color:#f00;z-index:1000000;
+}
+#score{
+  position:absolute;top:20px;right:30px;font-size:25px;color:#0ff;z-index:1000000;
+}
+</style>
+</head>
+<body>
+
+<div class="bg-animation">
+<div class='circle' style='width:350px;height:350px;left:10%;top:20%;'></div>
+<div class='circle' style='width:250px;height:250px;left:60%;top:40%;animation-delay:1.5s;'></div>
+<div class='circle' style='width:300px;height:300px;left:30%;top:70%;animation-delay:3s;'></div>
+<div class='circle' style='width:200px;height:200px;left:80%;top:10%;animation-delay:4s;'></div>
+</div>
+
+<nav>
+<h1>Burak Göksu</h1>
+<ul>
+<li><a href="#hero">Ana Sayfa</a></li>
+<li><a href="#oyun">Oyunlarım</a></li>
+<li><a href="#yazilim">Yazılım</a></li>
+<li><a id="scrollPy">Python</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="hero">
+<h2>Hoş Geldiniz!</h2>
+<p>Burak Göksu'nun portfolyosu</p>
+</section>
+
+<section id="oyun">
+<h2>Oyunlarım</h2>
+<div class="cards">
+
+<div class="card" id="gameBox">
+<i class="fas fa-gamepad"></i>
+<h3>Mini Oyun</h3>
+<p>Cyberpunk Neon Arcade</p>
+<button onclick="startGame()">Oyna</button>
+</div>
+
+<div class="card">
+<i class="fas fa-laptop"></i>
+<h3>Trendyol MacBook</h3>
+<p>MacBook bilgisayarlarını incele</p>
+<button onclick="window.open('https://www.trendyol.com/laptop/macbook-x-c-25')">Git</button>
+</div>
+
+</div>
+</section>
+
+<section id="yazilim">
+<h2>Yazılım & Bilgi</h2>
+<div class="cards">
+
+<div class="card">
+<i class="fab fa-html5"></i>
+<h3>HTML & CSS</h3>
+<p>W3Schools CSS Bölümü</p>
+<button onclick="window.open('https://www.w3schools.com/css/')">CSS</button>
+</div>
+
+<div class="card">
+<i class="fab fa-js"></i>
+<h3>JavaScript</h3>
+<p>W3Schools JavaScript Bölümü</p>
+<button onclick="window.open('https://www.w3schools.com/js/')">JavaScript</button>
+</div>
+
+<div class="card" id="gotoPython">
+<i class="fas fa-laptop-code"></i>
+<h3>Yazılım Bilgileri</h3>
+<p>Python notlarına git</p>
+<button>Git</button>
+</div>
+
+</div>
+</section>
+
+<div id="pythonNotes">
+<h2>Python Notları</h2>
+<ul>
+<li>Değişkenler</li>
+<li>Döngüler</li>
+<li>Fonksiyonlar</li>
+<li>List-Tuple-Dict</li>
+<li>Dosya işlemleri</li>
+<li>Hata yakalama</li>
+</ul>
+</div>
+
+<!-- FULLSCREEN GAME -->
+<div id='gameFullscreen'>
+  <button id='backBtn' onclick='exitGame()'>Geri</button>
+  <div id='hearts'>❤️❤️❤️</div>
+  <div id='score'>0</div>
+  <canvas id='gameCanvas'></canvas>
+</div>
+
+<footer>© 2025 Burak Göksu</footer>
+
+<script>
+document.getElementById("scrollPy").onclick=()=>document.getElementById("pythonNotes").scrollIntoView({behavior:"smooth"});
+document.getElementById("gotoPython").onclick=()=>document.getElementById("pythonNotes").scrollIntoView({behavior:"smooth"});
+
+/* CYBERPUNK GAME */
+const fullscreen=document.getElementById('gameFullscreen');
+const canvas=document.getElementById('gameCanvas');
+const ctx=canvas.getContext('2d');
+
+function resizeCanvas(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+}
+resizeCanvas();
+window.onresize=resizeCanvas;
+
+let ball={x:0,y:0,r:18,speed:7};
+let left=false,right=false;
+let obstacles=[];let coins=[];
+let score=0;let lives=3;let running=false;let level=1;
+
+function spawnObstacles(){
+  obstacles=[];
+  for(let i=0;i<10;i++){
+    obstacles.push({
+      x:Math.random()*canvas.width,
+      y:-Math.random()*canvas.height,
+      w:70,
+      h:20,
+      speed:4,
+      zig:Math.random()<0.4,
+      dir:Math.random()<0.5?-1:1
+    });
+  }
+}
+function spawnCoins(){
+  coins=[];
+  for(let i=0;i<5;i++){
+    coins.push({
+      x:Math.random()*canvas.width,
+      y:-Math.random()*canvas.height,
+      r:12,
+      speed:3
+    });
+  }
+}
+
+function drawBall(){
+  ctx.fillStyle='#0ff';
+  ctx.shadowColor='#0ff';
+  ctx.shadowBlur=20;
+  ctx.beginPath();
+  ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);
+  ctx.fill();
+  ctx.shadowBlur=0;
+}
+function drawObstacles(){
+  obstacles.forEach(o=>{
+    ctx.fillStyle='#f0f';
+    ctx.shadowColor='#f0f';
+    ctx.shadowBlur=15;
+    ctx.fillRect(o.x,o.y,o.w,o.h);
+    ctx.shadowBlur=0;
+
+    o.y+=o.speed+level;
+    if(o.zig) o.x+=o.dir*3;
+    if(o.x<0||o.x+o.w>canvas.width) o.dir*=-1;
+
+    if(o.y>canvas.height){
+      o.y=-50;o.x=Math.random()*canvas.width;score++;
+    }
+    if(ball.x>o.x&&ball.x<o.x+o.w&&ball.y>o.y&&ball.y<o.y+o.h){
+      lives--;
+      updateHearts();
+      if(lives<=0) gameOver();
+      o.y=-200;
+    }
+  });
+}
+function drawCoins(){
+  coins.forEach(c=>{
+    ctx.fillStyle='yellow';
+    ctx.beginPath();
+    ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
+    ctx.fill();
+
+    c.y+=2;
+    if(c.y>canvas.height){
+      c.y=-50;c.x=Math.random()*canvas.width;
+    }
+    if(Math.hypot(ball.x-c.x,ball.y-c.y)<ball.r+c.r){
+      score+=10;c.y=-200;
+    }
+  });
+}
+
+function updateHearts(){
+  document.getElementById('hearts').innerHTML='❤️'.repeat(lives);
+}
+function updateScore(){
+  document.getElementById('score').innerText=score;
+}
+
+function gameLoop(){
+  if(!running) return;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  if(left && ball.x>30) ball.x-=ball.speed;
+  if(right && ball.x<canvas.width-30) ball.x+=ball.speed;
+
+  drawBall();
+  drawObstacles();
+  drawCoins();
+  updateScore();
+
+  requestAnimationFrame(gameLoop);
+}
+
+function startGame(){
+  fullscreen.style.display='block';
+  running=true;
+  score=0;lives=3;level=1;
+  updateHearts();
+  ball.x=canvas.width/2;
+  ball.y=canvas.height-120;
+  spawnObstacles();
+  spawnCoins();
+  gameLoop();
+}
+
+function exitGame(){
+  running=false;
+  fullscreen.style.display='none';
+}
+
+function gameOver(){
+  running=false;
+  alert("Oyun Bitti! Skor: "+score);
+  fullscreen.style.display='none';
+}
+
+document.addEventListener('touchstart',e=>{
+  if(e.touches[0].clientX<canvas.width/2) left=true;
+  else right=true;
+});
+document.addEventListener('touchend',()=>{left=false;right=false;});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft') left=true;
+  if(e.key==='ArrowRight') right=true;
+});
+document.addEventListener('keyup',e=>{
+  if(e.key==='ArrowLeft') left=false;
+  if(e.key==='ArrowRight') right=false;
+});
+
+</script>
+
+</body>
+</html>
